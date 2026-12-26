@@ -51,7 +51,7 @@ const save=()=>{try{localStorage.setItem('zingtoon',JSON.stringify(D))}catch(e){
 const app=document.getElementById('app');
 const card=i=>`<a class="box card" href="#s-${i}"><div class="cover" style="background:${bg(S[i])}">${S[i][5]?'':S[i][2]}</div><span>${S[i][0]}</span></a>`;
 // Paste your Supabase project URL and publishable key. Never the secret key.
-const URL_='',KEY='';
+const URL_='https://iycpodsbiwlkwtnwfbqg.supabase.co',KEY='sb_publishable_wqV030QHrEAajw0_hlOpQA_XaSHGNm3';
 const sb=URL_&&window.supabase?supabase.createClient(URL_,KEY):null;
 let user=null,creator=false;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
