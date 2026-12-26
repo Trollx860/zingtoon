@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zingtoon</title>
+<style>
+:root{color-scheme:dark;--bg:#0B0B12;--card:#12121C;--line:#2A2E50;--ink:#EEF0FF;--acc:#8B5CF6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 auto 0 0;width:200px;background:#12142A;border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+header b{font-size:20px;padding:0 10px 14px}header a{padding:10px 14px;border-radius:10px}header a.on{background:var(--acc)}
+main{margin-left:200px;padding:20px 24px 80px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px}.hero{padding:24px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{position:relative;overflow:hidden;border-radius:8px}.cover{aspect-ratio:2/3;display:grid;place-items:center;font-size:56px;color:#111}
+.card span{position:absolute;inset:auto 0 0;padding:28px 8px 8px;background:linear-gradient(transparent,#000d);color:#fff;font-weight:700}
+.card i{position:absolute;top:6px;left:6px;background:var(--acc);color:#fff;border-radius:6px;padding:0 7px;font-style:normal;font-size:12px}
+input,select,button,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-block;margin:0 6px 10px 0}
+#q{width:100%;cursor:text}.go{background:var(--acc);border:0}
+.page{height:75vh;display:grid;place-items:center;font-size:90px;color:#111;margin-bottom:12px}
+@media(max-width:700px){header{inset:auto 0 0 0;width:auto;flex-direction:row;justify-content:center;padding:8px}header b{display:none}main{margin:0;padding:14px 12px 80px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.cover{font-size:40px}}
+
+body{background:radial-gradient(circle at 15% 10%,#8b5cf666,transparent 40%),radial-gradient(circle at 85% 30%,#ec489988,transparent 40%),radial-gradient(circle at 50% 95%,#3b82f633,transparent 45%),#0E1020 fixed;min-height:100vh}
+header,.box:not(.card):not(.page),input,select,button,.btn:not(.go){background:linear-gradient(135deg,#ffffff24,#ffffff0a);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff66,inset 0 -1px 1px #ffffff1a,0 8px 32px #0006}
+.card{border:1px solid #ffffff40;border-radius:14px;box-shadow:0 8px 24px #0006}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#ffffff55,transparent 35%);box-shadow:inset 0 1px 1px #fff9;pointer-events:none}
+header a.on{background:#ffffff33;box-shadow:inset 0 1px 1px #fff8}
+select option{background:#181B33}
+@media(max-width:700px){header{inset:auto 12px 12px 12px;border-radius:99px}header a{border-radius:99px}}
+.hero{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hero h1{font-size:clamp(32px,6vw,56px);margin:0;line-height:1.1}.hero .cover{width:190px;border-radius:14px}
+.go{background:linear-gradient(100deg,#8b5cf6,#ec4899)}.row{display:flex;justify-content:space-between;padding:12px 16px;margin-bottom:8px}.row b{color:#f472b6}
+header{position:sticky;inset:0 0 auto 0;top:0;width:auto;flex-direction:row;align-items:center;justify-content:flex-start;overflow-x:auto;white-space:nowrap;border:0;border-bottom:1px solid #ffffff38;border-radius:0;padding:10px 12px}header b{display:block;padding:0 10px 0 0}main{margin:0 auto;max-width:1100px;padding:16px 14px 48px}
+@media(max-width:700px){header{inset:0 0 auto 0;border-radius:0;justify-content:flex-start;gap:2px}header b{display:none}header a{padding:8px 10px}main{margin:0 auto;padding-bottom:40px}}
+form{display:grid;gap:8px;max-width:420px}.cover{background-size:cover!important;background-position:center!important}.page img{max-width:100%;max-height:100%}
+.box.hero{background:none;border:0;border-bottom:1px solid #ffffff22;border-radius:0;box-shadow:none;backdrop-filter:none;padding:56px 4%;gap:32px}.hero h1{font-size:clamp(40px,8vw,72px);font-weight:900}
+.hero .cover{width:min(340px,80vw);aspect-ratio:1;margin:auto;transform:rotate(3deg);border-radius:0;box-shadow:-14px 14px 0 #8b5cf6}header b{color:#ec4899}
+footer{border-top:1px solid #ffffff22;padding:20px 4vw;display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<header><b onclick="location.hash='home'" style="cursor:pointer">Zingtoon</b><a href="#home">Home</a><a href="#library">Library</a><a href="#favourites">Favourites</a><a href="#studio" id="sl">Creator studio</a><a href="#login" id="ll">Log in</a></header>
+<main id="app"></main>
+<footer><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><small>© 2026 Zingtoon</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Demo series: title, genre, symbol, colour, synopsis
+const S=[["Sky Courier","Adventure","空","#9BE7FF","A courier carries letters between floating towns."],
+["Midnight Canteen","Slice of Life","食","#FFC6A8","A tiny canteen opens only after midnight."],
+["Paper Tiger","Action","虎","#FFE066","A doodle comes alive and picks fights."],
+["Moon Library","Mystery","月","#CDB4FF","Every book here remembers its reader."]];
+let D={marks:[],rate:{}};
+try{D={...D,...JSON.parse(localStorage.getItem('zingtoon'))}}catch(e){}
+const save=()=>{try{localStorage.setItem('zingtoon',JSON.stringify(D))}catch(e){}};
+const app=document.getElementById('app');
+const card=i=>`<a class="box card" href="#s-${i}"><div class="cover" style="background:${bg(S[i])}">${S[i][5]?'':S[i][2]}</div><span>${S[i][0]}</span></a>`;
+// Paste your Supabase project URL and publishable key. Never the secret key.
+const URL_='',KEY='';
+const sb=URL_&&window.supabase?supabase.createClient(URL_,KEY):null;
+let user=null,creator=false;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bg=x=>x[5]?`url('${x[5]}')`:x[3];
+async function init(){if(!sb)return;
+const u=(await sb.auth.getSession()).data.session?.user;user=u||null;
+creator=!!(u&&(await sb.from('creators').select('user_id').eq('user_id',u.id)).data?.length);
+ll.textContent=user?'Account':'Log in';
+const a=(await sb.from('series').select('*')).data||[],c=(await sb.from('chapters').select('*').eq('state','live').lte('publish_at',new Date().toISOString())).data||[];
+if(a.length){S.length=0;for(const r of a){const d=r.data,p={};c.filter(x=>x.series_id===r.id).forEach(x=>p[x.n]=x.pages);S.push([esc(d.title),esc(d.genres?.[0]||''),'本','#CDB4FF',esc(d.desc),d.cover,p,r.id])}}}
+async function up(f){const path=crypto.randomUUID()+'-'+f.name.replace(/[^\w.]/g,'');const r=await sb.storage.from('art').upload(path,f);if(r.error)throw r.error;return sb.storage.from('art').getPublicUrl(path).data.publicUrl}
+function account(v){
+if(!sb){app.innerHTML='<h2>'+(v==='studio'?'Creator studio':'Log in')+'</h2><p>Uploading needs a database. Add your Supabase URL and publishable key in the file.</p>';return}
+if(v==='login'||!creator){
+if(user){app.innerHTML='<h2>Your account</h2><button id="lo">Log out</button>';lo.onclick=async()=>{await sb.auth.signOut();location.hash='home';location.reload()};return}
+app.innerHTML='<h2>Log in</h2><form id="lf"><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password" required><button class="go">Log in</button><p id="msg" role="alert"></p></form>';
+lf.onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:lf.email.value,password:lf.pw.value});if(r.error){msg.textContent=r.error.message;return}await init();location.hash=creator?'studio':'home'};return}
+app.innerHTML=`<h2>Creator studio</h2><h3>New series</h3><form id="nf"><input name="t" placeholder="Title" required><input name="g" placeholder="Genre" required><input name="d" placeholder="Synopsis" required><label>Cover <input name="c" type="file" accept="image/*" required></label><button class="go">Create</button></form><h3>New chapter</h3><form id="cf"><select name="s" aria-label="Series" required>${S.filter(x=>x[7]).map(x=>`<option value="${x[7]}">${x[0]}</option>`).join('')}</select><input name="n" type="number" min="1" placeholder="Chapter number" required><label>Pages, in file name order <input name="p" type="file" accept="image/*" multiple required></label><button class="go">Publish</button></form><p id="msg" role="alert"></p>`;
+const run=job=>async e=>{e.preventDefault();msg.textContent='Saving…';try{const r=await job(e.target);if(r.error)throw r.error;await init();account('studio');msg.textContent='Saved.'}catch(x){msg.textContent='Not saved: '+x.message}};
+nf.onsubmit=run(async f=>sb.from('series').insert({id:'u'+Date.now(),data:{title:f.t.value,genres:[f.g.value],desc:f.d.value,author:'Creator',status:'Ongoing',rating:0,views:0,cover:await up(f.c.files[0])}}));
+cf.onsubmit=run(async f=>{const pages=[];for(const x of [...f.p.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})))pages.push(await up(x));return sb.from('chapters').upsert({series_id:f.s.value,n:+f.n.value,state:'live',publish_at:new Date().toISOString(),pages})});
+}
+const M='<a href="mailto:lonersoul860@gmail.com"><u>lonersoul860@gmail.com</u></a>';
+const INFO={about:['About Zingtoon','Zingtoon is an independent home for original manga. Read new chapters, save your favourites and follow each story.'],
+contact:['Contact','For feedback, permissions, problem reports or account deletion, email '+M+'.'],
+privacy:['Privacy Policy','Last updated 26 December 2026.</p><p>If you log in, your email address and login details are handled by Supabase. Favourites and ratings are saved in your browser, and so is your login session.</p><p>Supabase, jsDelivr and the site host may receive technical data such as your IP address.</p><p>To see, correct or delete your account data, email '+M+'.'],
+terms:['Terms and Conditions','Last updated 26 December 2026.</p><p>Manga, artwork and text published here belong to their creator. Do not copy, repost or sell them without written permission.</p><p>Accounts that misuse or attack the site may be removed. The site is provided as it is and may change or be unavailable at times.</p><p>Questions: '+M+'.']};
+function route(){
+const [v,a,c]=location.hash.slice(1).split('-'),i=+a,s=S[i];
+document.querySelectorAll('header a').forEach(l=>l.classList.toggle('on',l.hash==='#'+(v||'home')));
+if(INFO[v]){app.innerHTML=`<h2>${INFO[v][0]}</h2><p>${INFO[v][1]}</p>`;}else if(v==='s'&&s){
+app.innerHTML=`<div class="box hero"><h1>${s[2]} ${s[0]}</h1><p>${s[4]}</p><button id="mk">${D.marks.includes(i)?'Remove bookmark':'Bookmark'}</button><select id="rt" aria-label="Rating"><option value="">Rate this</option>${[5,4,3,2,1].map(n=>`<option ${D.rate[i]==n?'selected':''}>${n}</option>`).join('')}</select></div>${(s[6]?Object.keys(s[6]):[1,2,3]).map(n=>`<a class="btn" href="#r-${i}-${n}">Chapter ${n}</a>`).join('')}`;
+mk.onclick=()=>{D.marks=D.marks.includes(i)?D.marks.filter(x=>x!==i):[...D.marks,i];save();route()};
+rt.onchange=()=>{D.rate[i]=rt.value;save()};
+}else if(v==='r'&&s){
+const n=+c;
+app.innerHTML=`<a class="btn" href="#s-${i}">Back</a><h2>${s[0]}, chapter ${n}</h2>${(s[6]?.[n]||[1,2,3].map(()=>0)).map((u,p)=>`<div class="box page" style="background:${s[3]}">${u?`<img src="${u}" alt="Page ${p+1}">`:s[2]+' '+(p+1)}</div>`).join('')}${(s[6]?s[6][n+1]:n<3)?`<a class="btn go" href="#r-${i}-${n+1}">Next chapter</a>`:''}`;
+}else if(v==='library'){
+app.innerHTML=`<h2>Library</h2><div class="grid">${S.map((x,k)=>card(k)).join('')}</div>`;
+}else if(v==='favourites'){
+app.innerHTML=`<h2>Favourites</h2><div class="grid">${D.marks.filter(k=>S[k]).map(card).join('')}</div>${D.marks.length?'':'<p>Bookmark a series to see it here.</p>'}`;
+}else if(v==='login'||v==='studio'){account(v)
+}else{
+app.innerHTML=`<div class="box hero"><div style="flex:1;min-width:220px"><small>Featured, Adventure and Fantasy</small><h1>${S[0][0]}</h1><p>${S[0][4]}</p><small>Demo creator, new chapters</small><p><a class="btn go" href="${S[0][6]?'#s-0':'#r-0-1'}">Read now</a><button id="add">${D.marks.includes(0)?'In your library':'Add to library'}</button></p></div><div class="cover" style="background:${bg(S[0])}">${S[0][5]?'':S[0][2]}</div></div><input id="q" aria-label="Search" placeholder="Search title or genre"><div id="chips">${['All',...new Set(S.map(x=>x[1]))].map(x=>`<button>${x}</button>`).join('')}</div><h2>Trending</h2><div class="grid" id="g"></div><h2>Latest updates</h2>${S.map((x,k)=>`<a class="box row" href="#s-${k}"><span>${x[0]}</span><b>New</b></a>`).join('')}`;
+add.onclick=()=>{if(!D.marks.includes(0))D.marks.push(0);save();route()};
+chips.onclick=e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent==='All'?'':e.target.textContent;q.oninput()}};
+const list=()=>g.innerHTML=S.map((x,k)=>(x[0]+x[1]).toLowerCase().includes(q.value.toLowerCase())?card(k):'').join('')||'<p>No matches.</p>';
+q.oninput=list;list();
+}
+}
+onhashchange=()=>{route();scrollTo(0,0)};route();init().then(route);
+</script></body></html>
