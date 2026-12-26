@@ -35,7 +35,7 @@ form{display:grid;gap:8px;max-width:420px}.cover{background-size:cover!important
 .hero .cover{width:min(340px,80vw);aspect-ratio:1;margin:auto;transform:rotate(3deg);border-radius:0;box-shadow:-14px 14px 0 #8b5cf6}header b{color:#ec4899}
 footer{border-top:1px solid #ffffff22;padding:20px 4vw;display:flex;gap:18px;flex-wrap:wrap}
 </style></head><body>
-<header><b onclick="location.hash='home'" style="cursor:pointer">Zingtoon</b><a href="#home">Home</a><a href="#library">Library</a><a href="#favourites">Favourites</a><a href="#studio" id="sl">Creator studio</a><a href="#login" id="ll">Log in</a></header>
+<header><b onclick="location.hash='home'" style="cursor:pointer">Zingtoon</b><a href="#home">Home</a><a href="#library">Library</a><a href="#favourites">Favourites</a><a href="#studio" id="sl">Creator studio</a><a href="#login" id="ll">Log in / Sign up</a></header>
 <main id="app"></main>
 <footer><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><small>© 2026 Zingtoon</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -59,7 +59,7 @@ const bg=x=>x[5]?`url('${x[5]}')`:x[3];
 async function init(){if(!sb)return;
 const u=(await sb.auth.getSession()).data.session?.user;user=u||null;
 creator=!!(u&&(await sb.from('creators').select('user_id').eq('user_id',u.id)).data?.length);
-ll.textContent=user?'Account':'Log in';
+ll.textContent=user?'Account':'Log in / Sign up';
 const a=(await sb.from('series').select('*')).data||[],c=(await sb.from('chapters').select('*').eq('state','live').lte('publish_at',new Date().toISOString())).data||[];
 if(a.length){S.length=0;for(const r of a){const d=r.data,p={};c.filter(x=>x.series_id===r.id).forEach(x=>p[x.n]=x.pages);S.push([esc(d.title),esc(d.genres?.[0]||''),'本','#CDB4FF',esc(d.desc),d.cover,p,r.id])}}}
 async function up(f){const path=crypto.randomUUID()+'-'+f.name.replace(/[^\w.]/g,'');const r=await sb.storage.from('art').upload(path,f);if(r.error)throw r.error;return sb.storage.from('art').getPublicUrl(path).data.publicUrl}
@@ -67,7 +67,7 @@ function account(v){
 if(!sb){app.innerHTML='<h2>'+(v==='studio'?'Creator studio':'Log in')+'</h2><p>Uploading needs a database. Add your Supabase URL and publishable key in the file.</p>';return}
 if(v==='login'||!creator){
 if(user){app.innerHTML='<h2>Your account</h2><button id="lo">Log out</button>';lo.onclick=async()=>{await sb.auth.signOut();location.hash='home';location.reload()};return}
-app.innerHTML='<h2>Log in</h2><form id="lf"><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password" required><button class="go">Log in</button><button type="button" id="su">Create account</button><p id="msg" role="alert"></p></form>';
+app.innerHTML='<h2>Log in or sign up</h2><p>New here? Enter an email and password, then tap Sign up.</p><form id="lf"><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password" required><button class="go">Log in</button><button type="button" id="su">Sign up</button><p id="msg" role="alert"></p></form>';
 su.onclick=async()=>{if(!lf.reportValidity())return;const r=await sb.auth.signUp({email:lf.email.value,password:lf.pw.value,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error){msg.textContent=r.error.message;return}if(r.data.session){await init();location.hash='home'}else msg.textContent='Check your email for a confirmation link, then log in.'};
 lf.onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:lf.email.value,password:lf.pw.value});if(r.error){msg.textContent=r.error.message;return}await init();location.hash=creator?'studio':'home'};return}
 app.innerHTML=`<h2>Creator studio</h2><h3>New series</h3><form id="nf"><input name="t" placeholder="Title" required><input name="g" placeholder="Genre" required><input name="d" placeholder="Synopsis" required><label>Cover <input name="c" type="file" accept="image/*" required></label><button class="go">Create</button></form><h3>New chapter</h3><form id="cf"><select name="s" aria-label="Series" required>${S.filter(x=>x[7]).map(x=>`<option value="${x[7]}">${x[0]}</option>`).join('')}</select><input name="n" type="number" min="1" placeholder="Chapter number" required><label>Pages, in file name order <input name="p" type="file" accept="image/*" multiple required></label><button class="go">Publish</button></form><p id="msg" role="alert"></p>`;
